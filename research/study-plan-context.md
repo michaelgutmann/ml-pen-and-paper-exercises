@@ -170,6 +170,98 @@ Skills that remain valuable regardless of how the field evolves.
 
 ---
 
+## Thermodynamic Connections to ML (Priority Thread)
+
+The statistical mechanics ↔ machine learning correspondence is deeper than analogy.
+Many ML constructs are literally thermodynamic objects, and exercises should make
+this explicit for physics-trained learners.
+
+### Exact Correspondences
+- **Softmax is a Boltzmann distribution.** The logits are energies, temperature is the
+  inverse scaling parameter. Exercise: derive softmax from the maximum entropy principle
+  subject to mean energy constraints. Show that label smoothing corresponds to raising
+  temperature.
+- **The loss function is a free energy.** Cross-entropy loss = expected energy − entropy
+  of the predictive distribution. The ELBO in VAEs is literally a variational free energy.
+  Exercise: derive the ELBO starting from the Helmholtz free energy F = E − TS, making
+  the partition function ↔ marginal likelihood identification explicit.
+- **KL divergence is a free energy difference.** KL(q‖p) = F_q − F_p when p is the
+  Boltzmann distribution. Exercise: prove this and show that variational inference is
+  equivalent to minimizing free energy over a restricted family of distributions.
+- **The partition function is the normalizing constant.** Z = ∫ exp(−E(x)/T) dx appears
+  in energy-based models, Boltzmann machines, and any unnormalized model. Exercise:
+  connect the intractability of Z to the motivation for contrastive divergence, NCE,
+  and score matching — all of which avoid computing Z.
+
+### Deep Structural Parallels
+- **Gradient descent as cooling.** Learning rate ↔ temperature. Simulated annealing
+  makes this literal. SGD noise ↔ thermal fluctuations. Exercise: derive the Langevin
+  dynamics interpretation of SGD with noise, showing that SGD samples from a Gibbs
+  distribution over parameters at an effective temperature proportional to
+  learning_rate × batch_noise_variance.
+- **Sharp vs flat minima as phase structure.** Low-temperature (small lr) → sharp minima,
+  high-temperature (large lr) → flat minima. The PAC-Bayes generalization bound connects
+  flatness to generalization, analogous to how entropy favors macrostates with many
+  microstates. Exercise: compute the Hessian spectrum at a minimum and relate its trace
+  to the "temperature" at which the system would escape that basin.
+- **Batch normalization as a thermostat.** Maintains activation statistics (analogous to
+  an intensive thermodynamic variable) despite changing parameters. Exercise: derive
+  batch norm's forward pass and show how it constrains the first two moments of the
+  activation distribution, analogous to a canonical ensemble constraint.
+- **Dropout as quenched disorder.** Randomly zeroing units is analogous to quenched
+  random fields in spin systems. The training objective is an annealed average over
+  dropout masks. Exercise: show that dropout training minimizes an upper bound on the
+  quenched free energy, and connect this to ensemble averaging.
+
+### Phase Transitions in Training
+- **Grokking as a phase transition.** Sudden generalization after prolonged memorization
+  resembles a first-order phase transition. The order parameter is test accuracy.
+  Exercise: train a small model on modular arithmetic, plot train/test loss, and identify
+  the critical point. Compute a "specific heat" analogue (variance of loss) near the
+  transition.
+- **Loss of plasticity.** As training progresses, the effective dimensionality of the
+  gradient can collapse — analogous to freezing. Exercise: track the rank of the gradient
+  covariance matrix during training and relate it to the system's "degrees of freedom."
+- **Double descent as non-monotonic phase behavior.** The test error curve (as a function
+  of model size or training time) is non-monotonic, reminiscent of re-entrant phase
+  transitions. Exercise: reproduce double descent on a simple model and plot it as a
+  "phase diagram" in the (model_size, training_time) plane.
+
+### Information-Theoretic ↔ Thermodynamic Bridge
+- **Fisher information as susceptibility.** The Fisher information matrix is the second
+  derivative of KL divergence (a free energy difference), analogous to how susceptibility
+  is the second derivative of free energy with respect to an external field. Exercise:
+  derive the Fisher information for an exponential family and show it equals the variance
+  of the score (fluctuation-response relation).
+- **The data processing inequality as the second law.** Information (negative entropy)
+  cannot increase under processing, just as entropy cannot decrease in an isolated system.
+  Exercise: prove the DPI from the chain rule of mutual information, then show that each
+  layer of a neural network can only lose information about the input (with caveats about
+  deterministic invertible layers).
+- **Maximum entropy as equilibrium.** The maximum entropy distribution subject to
+  constraints is the Boltzmann distribution — this is both the second law and the
+  foundation of exponential family models. Exercise: derive the Boltzmann distribution
+  from MaxEnt, then show that logistic regression, softmax classification, and Boltzmann
+  machines all fall out as special cases.
+
+### Key Resources for This Thread
+- **Roberts & Yaida, The Principles of Deep Learning Theory** — Field-theoretic approach
+  explicitly for physicists. The primary reference for connecting stat mech to neural
+  network theory.
+- **Bahri et al., "Statistical Mechanics of Deep Learning" (Annual Review of Condensed
+  Matter Physics, 2020)** — Survey of the stat mech ↔ deep learning connection.
+- **Mezard & Montanari, Information, Physics, and Computation** — The statistical physics
+  of inference. Covers replica method, belief propagation, phase transitions in random
+  constraint satisfaction. Advanced but deeply relevant.
+- **Nishimori, Statistical Physics of Spin Glasses and Information Processing** — Classic
+  reference for the physics of disordered systems applied to learning.
+- **Sohl-Dickstein et al., "Deep Unsupervised Learning using Nonequilibrium
+  Thermodynamics" (2015)** — The original diffusion model paper. Literally frames
+  generative modeling as nonequilibrium thermodynamics. Exercise: work through the
+  forward (diffusion) and reverse (denoising) processes as heating and cooling.
+
+---
+
 ## Implications for Exercise Design
 
 Exercises in this repo should:
@@ -178,3 +270,5 @@ Exercises in this repo should:
 3. Connect threads explicitly (e.g., Fisher metric ↔ KL divergence ↔ pullback metric)
 4. Include "where does this break down?" questions to build critical thinking
 5. Support the Phase 1 mathematical foundations that are durable regardless of ML paradigm shifts
+6. **Make thermodynamic connections explicit** — every time a free energy, partition function, or entropy appears in an ML context, include a sub-question that identifies the thermodynamic analogue and asks the student to check whether the correspondence is exact or merely suggestive
+7. **Use physics notation alongside ML notation** — e.g., show both β (inverse temperature) and 1/T alongside the softmax temperature parameter, so physics-trained students can leverage existing intuition
