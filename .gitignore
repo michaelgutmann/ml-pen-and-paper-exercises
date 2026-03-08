@@ -1,3 +1,4 @@
 tracker/learning.db
 tracker/cron.log
 daily-artifacts/
+__pycache__/
