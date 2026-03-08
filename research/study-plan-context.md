@@ -82,156 +82,9 @@ Skills that remain valuable regardless of how the field evolves.
 
 **1E. Daily Practice System**
 
-The daily practice is structured around two adaptive quizzes, recommended reading,
-coding exercises, conceptual focus, and a daily learning artifact. The quizzes
-enforce honest feedback under time pressure; the rest builds depth.
-
-#### Two Adaptive Quizzes (30 minutes each)
-
-**Quiz 1: Morning — Foundations Drill**
-Timed, 30 minutes. Starts basic and adapts upward based on accuracy. The time
-limit is the point — it forces retrieval under pressure and exposes what you
-actually know vs. what you think you know.
-
-Question types (mixed within each quiz):
-- **Recall** (warm-up, ~5 min): Definitions, formulas, standard results.
-  "Write the KL divergence between two Gaussians." "State the data processing
-  inequality." Start at textbook level — if you can't produce these cold, the
-  later material won't stick.
-- **Compute** (~10 min): Small numerical/symbolic problems done by hand.
-  "Compute the eigenvalues of [[2,1],[1,2]]." "What is the entropy of a
-  coin with p=0.3?" "Derive the gradient of cross-entropy loss w.r.t. logits."
-  These are the pen-and-paper core.
-- **Connect** (~10 min): Bridge questions that link two topics.
-  "How does the Fisher information matrix relate to the Hessian of the
-  log-likelihood? Show it." "The softmax function is a Boltzmann distribution.
-  What plays the role of temperature in a transformer's attention?"
-- **Debug** (~5 min): Spot the error in a derivation or code snippet.
-  "This gradient computation has an error. Find it." "This proof that KL
-  divergence is symmetric is wrong. Where?"
-
-Adaptive logic:
-- Track accuracy per topic and question type over a rolling 7-day window
-- If accuracy > 85% on a topic, escalate difficulty or introduce connections
-  to new topics
-- If accuracy < 60% on a topic, drop back to fundamentals and increase
-  frequency of that topic
-- New topics enter at recall level and must reach >70% before compute
-  questions appear
-
-**Quiz 2: Evening — Integration & Application**
-Timed, 30 minutes. Focuses on applying the day's learning and connecting it
-to the broader project. More open-ended than the morning quiz but still timed.
-
-Question types:
-- **Apply** (~10 min): "You have a 3-layer MLP with ReLU activations. Sketch
-  (describe) what the pullback metric looks like at a ReLU kink. What happens
-  to the Jacobian?" "Given this loss curve [description], what phase of training
-  is this? What thermodynamic analogue applies?"
-- **Predict** (~10 min): "If you increase dropout rate, what happens to the
-  effective temperature of training? Why?" "What would you expect the curvature
-  of the activation manifold to look like at a layer where superposition is
-  occurring?"
-- **Critique** (~10 min): Given a short passage from a paper or blog post,
-  identify an unstated assumption, a potential failure mode, or an alternative
-  explanation. This builds the critical reading muscle.
-
-#### Recommended Reading (15–30 min/day)
-
-Assigned daily based on current phase and quiz performance. Not passive reading —
-each assignment comes with 1–2 specific extraction questions:
-
-- "Read Cover & Thomas §2.4. What is the relationship between conditional
-  entropy and mutual information? Write the chain rule without looking."
-- "Read the first 3 pages of Sohl-Dickstein et al. (2015). What thermodynamic
-  process does the forward diffusion correspond to? What is being 'cooled'?"
-- "Skim Trefethen & Bau Chapter 4. Why does the condition number matter for
-  computing Jacobians numerically?"
-
-Reading is sequenced to stay ~1 day ahead of quiz content, so the morning
-quiz tests yesterday's reading.
-
-#### Coding Exercise (30–60 min/day)
-
-One focused implementation task per day. Small enough to finish, concrete enough
-to test. These build the repository incrementally.
-
-Examples by phase:
-- **Month 1**: "Implement SVD from scratch using power iteration. Compare to
-  numpy.linalg.svd on a 5×5 matrix. Plot the singular values."
-- **Month 2**: "Implement KL divergence for discrete distributions. Verify
-  KL(p‖q) ≠ KL(q‖p) on a concrete example. Compute both and explain
-  geometrically why they differ."
-- **Month 3**: "Implement a single attention head from scratch in PyTorch.
-  Compute the Jacobian of the output w.r.t. the input using autograd."
-- **Month 4**: "Compute the pullback metric J^T J for a 2-layer MLP at a
-  specific input point. Visualize the metric ellipsoid."
-- **Month 8**: "Extract residual stream activations from GPT-2 Small for 100
-  prompts. Compute pairwise distances under Euclidean vs. pullback metric.
-  Do the rankings change?"
-
-Each exercise has:
-- A **verification criterion** (numerical test, plot to produce, or comparison
-  to library output)
-- A **reflection prompt** ("What surprised you? What broke? What would you do
-  differently?")
-
-#### Conceptual Focus (15 min/day)
-
-One concept per day, explored in a short written reflection (3–5 sentences).
-No time pressure. The goal is depth, not breadth.
-
-Format: "Today's concept: [X]. In your own words, explain it to someone who
-knows the prerequisites but hasn't seen this specific idea. Then state one
-thing you're uncertain about."
-
-Examples:
-- "Today's concept: the residual stream as the central object in a transformer."
-- "Today's concept: why the partition function is intractable and what that
-  forces us to do."
-- "Today's concept: the difference between a coordinate chart and the manifold
-  itself."
-- "Today's concept: what 'superposition' means in the context of neural network
-  representations, and how it differs from the quantum mechanics usage."
-
-These accumulate into a personal glossary/wiki that serves as a reference
-and reveals conceptual gaps over time.
-
-#### Daily Learning Artifact
-
-At the end of each day, produce a single structured artifact that summarizes
-the day's learning. This is the accountability mechanism and the long-term
-record.
-
-Format (keep it short — 10 minutes max to write):
-
-```
-## Day [N] — [Date]
-
-### Quiz Performance
-- Morning: [score]/[total], [topics covered], [weakest area]
-- Evening: [score]/[total], [topics covered], [weakest area]
-
-### What I Built
-[One sentence: what the coding exercise produced]
-
-### Key Insight
-[One sentence: the most important thing learned today]
-
-### Uncertainty
-[One sentence: something I'm still confused about or want to revisit]
-
-### Tomorrow's Focus
-[One sentence: what the adaptive system recommends, or what I want to prioritize]
-```
-
-These artifacts serve three purposes:
-1. **Spaced repetition fuel**: The "Uncertainty" field feeds back into quiz
-   generation — unresolved questions return as quiz items within 3 days
-2. **Progress tracking**: Plot quiz scores over time by topic to see learning
-   curves and plateaus
-3. **Portfolio**: After 6 months, this is a dated record of exactly what you
-   know and how you learned it
+See `research/learning-philosophy.md` for the full daily practice system:
+two 30-min adaptive quizzes, proof-of-grok handwritten exercises (OCR-graded),
+recommended reading, coding exercises, conceptual focus, and daily artifacts.
 
 ### Phase 2: Interpretability Core (Months 7–12)
 
@@ -412,11 +265,12 @@ this explicit for physics-trained learners.
 
 ## Implications for Exercise Design
 
-Exercises in this repo should:
+See `research/learning-philosophy.md` for the full design principles (8 items)
+and the proof-of-grok exercise format. Key points:
+
 1. Build from accessible foundations (Strang-level) toward research-grade tools
 2. Emphasize computation alongside theory — "implement, then verify"
 3. Connect threads explicitly (e.g., Fisher metric ↔ KL divergence ↔ pullback metric)
-4. Include "where does this break down?" questions to build critical thinking
-5. Support the Phase 1 mathematical foundations that are durable regardless of ML paradigm shifts
-6. **Make thermodynamic connections explicit** — every time a free energy, partition function, or entropy appears in an ML context, include a sub-question that identifies the thermodynamic analogue and asks the student to check whether the correspondence is exact or merely suggestive
-7. **Use physics notation alongside ML notation** — e.g., show both β (inverse temperature) and 1/T alongside the softmax temperature parameter, so physics-trained students can leverage existing intuition
+4. Make thermodynamic connections explicit
+5. Use physics notation alongside ML notation
+6. Include proof-of-grok variants for key derivations (handwritten, OCR-graded)
